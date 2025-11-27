@@ -1,0 +1,9 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Produit ajouté{% endblock %}
+
+{% block body %}
+<h1>Produit ajouté avec succès !</h1>
+
+<a href="{{ path('app.product.add') }}">Ajouter un autre produit</a>
+{% endblock %}
