@@ -52,7 +52,6 @@ class ProductFormType extends AbstractType
             ->add('image', TextType::class, [
                 'label' => 'Nom de l’image : ',
                 'required' => true,
-                'help' => 'Nom du fichier dans le dossier "products"',
                 'attr' => [
                     'placeholder' => 'ex: t-shirt1.jpg',
                     'id' => 'image',
