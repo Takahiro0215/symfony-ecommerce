@@ -1,0 +1,31 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Créer un compte{% endblock %}
+
+{% block body %}
+<h1>Créer un compte utilisateur</h1>
+
+{{ form_start(form, { 'action': path('app.user.register.store'), 'method': 'POST' }) }}
+
+    <div>
+        <label for="name">Nom :</label>
+        {{ form_widget(form.name) }}
+    </div>
+
+    <div>
+        <label for="email">E-mail :</label>
+        {{ form_widget(form.email) }}
+    </div>
+
+    <div>
+        <label for="password">Mot de passe :</label>
+        {{ form_widget(form.password) }}
+    </div>
+
+    <div>
+        {{ form_widget(form.submitButton) }}
+    </div>
+
+{{ form_end(form) }}
+
+{% endblock %}
