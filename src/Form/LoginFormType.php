@@ -30,13 +30,12 @@ class LoginFormType extends AbstractType
                     'id' => 'password',
                 ]
             ])
-            ->add('submitButton', SubmitType::class, [
-                'label' => 'Se connecter',
-                'attr' => [
-                    'id' => 'submitButton',
-                ]
-            ])
         ;
+    }
+
+    public function getBlockPrefix(): string
+    {
+        return '';
     }
 
     public function configureOptions(OptionsResolver $resolver): void
