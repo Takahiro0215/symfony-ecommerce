@@ -48,7 +48,7 @@ final class UserRegisterController extends AbstractController
             );
             $user->setPassword($hashedPassword);
 
-            $user->setRole("USER");
+            $user->setRole("ROLE_USER");
             $user->setIsActive(true);
             $user->setCreatedAt(new \DateTimeImmutable());
 
