@@ -17,25 +17,14 @@ class UserProfileFormType extends AbstractType
         $builder
             ->add('name', TextType::class, [
                 'label' => 'Nom : ',
-                'required' => true,
-                'attr' => [
-                    'placeholder' => 'Nom utilisateur',
-                    'id' => 'name',
-                ],
+                'required' => true
             ])
             ->add('email', EmailType::class, [
                 'label' => 'E-mail : ',
-                'required' => true,
-                'attr' => [
-                    'placeholder' => 'Adresse e-mail',
-                    'id' => 'email',
-                ],
+                'required' => true
             ])
             ->add('submitButton', SubmitType::class, [
-                'label' => 'Mettre à jour',
-                'attr' => [
-                    'id' => 'submitButton',
-                ],
+                'label' => 'Mettre à jour'
             ])
         ;
     }
