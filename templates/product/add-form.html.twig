@@ -1,0 +1,12 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Ajouter un produit{% endblock %}
+
+{% block body %}
+<h1>Ajouter un produit</h1>
+
+{{ form_start(form, { 'action': path('app.product.store'), method: 'POST' }) }}
+    {{ form_widget(form) }}
+{{ form_end(form) }}
+
+{% endblock %}

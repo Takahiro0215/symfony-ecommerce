@@ -1,0 +1,23 @@
+{% extends 'base.html.twig' %}
+
+{% block body %}
+
+<h1>Connexion</h1>
+
+{% if error %}
+    <p style="color:red">Identifiants invalides.</p>
+{% endif %}
+
+{{ form_start(form, {
+    action: path('app_login'),
+    method: 'POST'
+}) }}
+
+    {{ form_row(form.email) }}
+    {{ form_row(form.password) }}
+
+    <button type="submit">Se connecter</button>
+
+{{ form_end(form) }}
+
+{% endblock %}
