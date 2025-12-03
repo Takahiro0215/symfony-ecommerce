@@ -2,21 +2,21 @@
 
 {% block body %}
 
-<h1>Connexion</h1>
+<h1>{{ 'login.title'|trans }}</h1>
 
 {% if error %}
-    <p style="color:red">Identifiants invalides.</p>
+    <p style="color:red">{{ 'login.error'|trans }}</p>
 {% endif %}
 
 {{ form_start(form, {
-    action: path('app_login'),
+    action: path('app_login', {'_locale': app.request.locale}),
     method: 'POST'
 }) }}
 
-    {{ form_row(form.email) }}
-    {{ form_row(form.password) }}
+    {{ form_row(form.email, {'label': 'login.email'|trans }) }}
+    {{ form_row(form.password, {'label': 'login.password'|trans }) }}
 
-    <button type="submit">Se connecter</button>
+    <button type="submit">{{ 'login.submit'|trans }}</button>
 
 {{ form_end(form) }}
 

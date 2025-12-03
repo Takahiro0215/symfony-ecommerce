@@ -22,12 +22,20 @@ security:
                 check_path: app_login
                 username_parameter: email
                 password_parameter: password
-                default_target_path: /main
+                default_target_path: app_main
+                always_use_default_target_path: true
             logout:
                 path: /logout
                 target: /
 
     access_control:
         - { path: ^/user/register, roles: PUBLIC_ACCESS }
-        - { path: ^/login, roles: PUBLIC_ACCESS }
-        - { path: ^/, roles: ROLE_USER }
+        - { path: ^/(en|fr)/login$, roles: PUBLIC_ACCESS }
+        - { path: ^/login$, roles: PUBLIC_ACCESS }
+        - { path: ^/$, roles: PUBLIC_ACCESS }
+        - { path: ^/(en|fr)$, roles: PUBLIC_ACCESS }
+
+        - { path: ^/(en|fr)/main, roles: ROLE_USER }
+
+    role_hierarchy:
+        ROLE_ADMIN: ROLE_USER

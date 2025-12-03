@@ -1,10 +1,11 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Main{% endblock %}
+{% block title %}{{ 'main.title'|trans }}{% endblock %}
 
 {% block body %}
-<h1>Bienvenue !</h1>
+<h1>{{ 'main.title'|trans }}</h1>
 
-<p>Vous êtes connecté.</p>
+<p>{{ 'main.connected'|trans }}</p>
+
 
 {% endblock %}
