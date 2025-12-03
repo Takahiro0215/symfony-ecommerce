@@ -1,19 +1,19 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Profil{% endblock %}
+{% block title %}{{ 'profile.title'|trans }}{% endblock %}
 
 {% block body %}
 
-<h1>Modifier mon profil</h1>
+<h1>{{ 'profile.title'|trans }}</h1>
 
 {% for message in app.flashes('success') %}
-    <div style="color: green;">{{ message }}</div>
+    <div style="color: green;">{{ message|trans }}</div>
 {% endfor %}
 
 {{ form_start(form) }}
-    {{ form_row(form.name) }}
-    {{ form_row(form.email) }}
-    {{ form_row(form.submitButton) }}
+    {{ form_row(form.name, {'label': 'profile.name'|trans}) }}
+    {{ form_row(form.email, {'label': 'profile.email'|trans}) }}
+    {{ form_row(form.submitButton, {'label': 'profile.submit'|trans}) }}
 {{ form_end(form) }}
 
 {% endblock %}
