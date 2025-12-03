@@ -8,7 +8,7 @@ use Symfony\Component\Routing\Attribute\Route;
 
 class MainController extends AbstractController
 {
-    #[Route('/main', name: 'app_main')]
+    #[Route('/{_locale}/main', name: 'app_main', requirements: ['_locale' => 'en|fr'])]
     public function index(): Response
     {
         return $this->render('main/index.html.twig');

@@ -1,0 +1,12 @@
+home.welcome: "Top page"
+home.login_button: "Connexion Client"
+
+login.title: "Connexion"
+login.error: "Identifiants invalides."
+login.email: "Adresse e-mail"
+login.password: "Mot de passe"
+login.submit: "Se connecter"
+
+main.title: "Bienvenue !"
+main.connected: "Vous êtes connecté."
+main.logout: "Se déconnecter"

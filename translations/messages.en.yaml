@@ -1,0 +1,12 @@
+home.welcome: "Top page!"
+home.login_button: "Client Login"
+
+login.title: "Login"
+login.error: "Invalid credentials."
+login.email: "Email address"
+login.password: "Password"
+login.submit: "Sign in"
+
+main.title: "Welcome!"
+main.connected: "You are logged in."
+main.logout: "Logout"
