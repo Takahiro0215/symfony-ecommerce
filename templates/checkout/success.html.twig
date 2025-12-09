@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'checkout.success.title'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ 'checkout.success.heading'|trans }}</h1>
+    <p>{{ 'checkout.success.message'|trans }}</p>
+
+    <a href="{{ path('app_home', {'_locale': app.request.locale}) }}" 
+        class="btn btn-primary mt-3">
+        {{ 'checkout.success.back_home'|trans }}
+    </a>
+</div>
+{% endblock %}

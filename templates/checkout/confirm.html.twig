@@ -1,0 +1,15 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'checkout.confirm.title'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>{{ 'checkout.confirm.heading'|trans }}</h1>
+
+    <p>{{ 'checkout.confirm.text'|trans }}</p>
+
+    <a href="{{ path('checkout.confirm') }}" class="btn btn-success btn-lg mt-3">
+        {{ 'checkout.confirm.button'|trans }}
+    </a>
+</div>
+{% endblock %}
