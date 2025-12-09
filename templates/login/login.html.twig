@@ -2,22 +2,52 @@
 
 {% block body %}
 
-<h1>{{ 'login.title'|trans }}</h1>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-5">
 
-{% if error %}
-    <p style="color:red">{{ 'login.error'|trans }}</p>
-{% endif %}
+            <div class="card shadow-sm">
+                <div class="card-body">
 
-{{ form_start(form, {
-    action: path('app_login', {'_locale': app.request.locale}),
-    method: 'POST'
-}) }}
+                    <h3 class="text-center mb-4">{{ 'login.title'|trans }}</h3>
 
-    {{ form_row(form.email, {'label': 'login.email'|trans }) }}
-    {{ form_row(form.password, {'label': 'login.password'|trans }) }}
+                    {% if error %}
+                        <div class="alert alert-danger text-center">
+                            {{ 'login.error'|trans }}
+                        </div>
+                    {% endif %}
 
-    <button type="submit">{{ 'login.submit'|trans }}</button>
+                    {{ form_start(form, {
+                        action: path('app_login'),
+                        method: 'POST'
+                    }) }}
 
-{{ form_end(form) }}
+                        <div class="mb-3">
+                            {{ form_label(form.email, 'login.email'|trans) }}
+                            {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.password, 'login.password'|trans) }}
+                            {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+
+                        <button type="submit" class="btn btn-primary w-100 mb-3">
+                            {{ 'login.submit'|trans }}
+                        </button>
+
+                        <a href="{{ path('app.user.register', {'_locale': app.request.locale}) }}"
+                        class="btn btn-success w-100">
+                            {{ 'login.register'|trans }}
+                        </a>
+
+                    {{ form_end(form) }}
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
 
 {% endblock %}
