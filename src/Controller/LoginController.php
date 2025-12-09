@@ -12,16 +12,17 @@ use Symfony\Component\HttpFoundation\Request;
 final class LoginController extends AbstractController
 {
     #[Route('/{_locale}/login', name: 'app_login', requirements: ['_locale' => 'en|fr'], methods: ['GET', 'POST'])]
-    public function login(AuthenticationUtils $authenticationUtils): Response
-    {
-        $error = $authenticationUtils->getLastAuthenticationError();
-        $lastUsername = $authenticationUtils->getLastUsername();
+public function login(AuthenticationUtils $authenticationUtils): Response
+{
+    $error = $authenticationUtils->getLastAuthenticationError();
+    $lastUsername = $authenticationUtils->getLastUsername();
 
-        $form = $this->createForm(LoginFormType::class);
+    $form = $this->createForm(LoginFormType::class);
 
-        return $this->render('login/login.html.twig', [
-            'form'  => $form,
-            'error' => $error,
-        ]);
-    }
+    return $this->render('login/login.html.twig', [
+        'form'  => $form,
+        'error' => $error,
+    ]);
+}
+
 }

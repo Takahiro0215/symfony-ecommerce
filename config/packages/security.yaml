@@ -22,8 +22,7 @@ security:
                 check_path: app_login
                 username_parameter: email
                 password_parameter: password
-                default_target_path: app_main
-                always_use_default_target_path: true
+                always_use_default_target_path: false
             logout:
                 path: /logout
                 target: /
@@ -34,6 +33,7 @@ security:
         - { path: ^/login$, roles: PUBLIC_ACCESS }
         - { path: ^/$, roles: PUBLIC_ACCESS }
         - { path: ^/(en|fr)$, roles: PUBLIC_ACCESS }
+        - { path: ^/products, roles: PUBLIC_ACCESS }
 
         - { path: ^/(en|fr)/main, roles: ROLE_USER }
 
