@@ -17,7 +17,7 @@ final class UserRegisterController extends AbstractController
         private readonly UserRepository $userRepository
     ) {}
 
-    #[Route('/user/register', name: 'app.user.register', methods: ['GET'])]
+    #[Route('/{_locale}/user/register', name: 'app.user.register', requirements: ['_locale' => 'en|fr'], methods: ['GET'])]
     public function registerForm(): Response
     {
         $form = $this->createForm(UserFormType::class);
@@ -27,7 +27,7 @@ final class UserRegisterController extends AbstractController
         ]);
     }
 
-    #[Route('/user/register/store', name: 'app.user.register.store', methods: ['POST'])]
+    #[Route('/{_locale}/user/register/store', name: 'app.user.register.store', requirements: ['_locale' => 'en|fr'], methods: ['POST'])]
     public function register(
         Request $request,
         UserPasswordHasherInterface $passwordHasher
@@ -54,10 +54,12 @@ final class UserRegisterController extends AbstractController
 
             $this->userRepository->save($user, true);
 
-            return $this->redirect('/login');
+            return $this->redirectToRoute('app_login', [
+                '_locale' => $request->getLocale()
+            ]);
         }
-
-        return $this->redirect('/user/register');
+        return $this->redirectToRoute('app.user.register');
     }
+
 
 }

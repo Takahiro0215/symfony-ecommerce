@@ -1,0 +1,79 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'products.title'|trans }}{% endblock %}
+
+{% block body %}
+<style>
+    .product-img-list {
+        height: 250px;
+        object-fit: cover;
+        width: 100%;
+        border-radius: 8px 8px 0 0;
+    }
+</style>
+
+<div class="container mt-3">
+
+    <div class="d-flex justify-content-end align-items-center mb-3">
+
+        {% if app.user %}
+            <span class="me-3">{{ 'products.hello'|trans({'%name%': app.user.name}) }}</span>
+
+            <a href="/logout" class="btn btn-outline-danger me-3">
+                {{ 'products.logout'|trans }}
+            </a>
+
+            <a href="{{ path('cart.index') }}" class="btn btn-outline-success me-3">
+                🛒 {{ 'products.cart'|trans }}
+            </a>
+
+        {% else %}
+
+            <a href="{{ path('app_login', {'_locale': app.request.locale}) }}" 
+                class="btn btn-outline-primary me-2">
+                {{ 'products.login'|trans }}
+            </a>
+
+            <a href="{{ path('cart.index') }}" class="btn btn-outline-success me-3">
+                🛒 {{ 'products.cart'|trans }}
+            </a>
+
+        {% endif %}
+
+        <div>
+            <a href="/fr" class="me-2">Français</a>
+            <a href="/en">English</a>
+        </div>
+
+    </div>
+</div>
+
+<div class="container mt-4">
+    <h1 class="mb-4 text-center">{{ 'products.our_products'|trans }}</h1>
+
+    <div class="row">
+        {% for product in products %}
+            <div class="col-md-4 mb-4">
+                <div class="card h-100 shadow-sm">
+
+                    <img src="{{ asset('products/' ~ product.image) }}" 
+                        class="card-img-top product-img-list"
+                        alt="{{ product.name }}">
+
+                    <div class="card-body">
+                        <h5 class="card-title">{{ product.name }}</h5>
+                        <p class="text-muted">{{ product.price }} $</p>
+
+                        <a href="{{ path('product.show', {id: product.id}) }}" 
+                            class="btn btn-primary w-100">
+                            {{ 'products.view_product'|trans }}
+                        </a>
+                    </div>
+
+                </div>
+            </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% endblock %}

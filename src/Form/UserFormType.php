@@ -40,12 +40,6 @@ class UserFormType extends AbstractType
                     'id' => 'password',
                 ]
             ])
-            ->add('submitButton', SubmitType::class, [
-                'label' => 'Créer le compte',
-                'attr' => [
-                    'id' => 'submitButton',
-                ],
-            ])
         ;
     }
 

@@ -3,29 +3,42 @@
 {% block title %}Créer un compte{% endblock %}
 
 {% block body %}
-<h1>Créer un compte utilisateur</h1>
 
-{{ form_start(form, { 'action': path('app.user.register.store'), 'method': 'POST' }) }}
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
 
-    <div>
-        <label for="name">Nom :</label>
-        {{ form_widget(form.name) }}
+            <div class="card shadow-sm">
+                <div class="card-body">
+
+                    <h3 class="text-center mb-4">{{ 'register.title'|trans }}</h3>
+
+                        <div class="mb-3">
+                            {{ form_label(form.name, 'register.name'|trans) }}
+                            {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.email, 'register.email'|trans) }}
+                            {{ form_widget(form.email, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+
+                        <div class="mb-3">
+                            {{ form_label(form.password, 'register.password'|trans) }}
+                            {{ form_widget(form.password, {'attr': {'class': 'form-control'}}) }}
+                        </div>
+
+                        <button type="submit" class="btn btn-success w-100 mt-3">
+                            {{ 'register.submit'|trans }}
+                        </button>
+
+                    {{ form_end(form) }}
+
+                </div>
+            </div>
+
+        </div>
     </div>
-
-    <div>
-        <label for="email">E-mail :</label>
-        {{ form_widget(form.email) }}
-    </div>
-
-    <div>
-        <label for="password">Mot de passe :</label>
-        {{ form_widget(form.password) }}
-    </div>
-
-    <div>
-        {{ form_widget(form.submitButton) }}
-    </div>
-
-{{ form_end(form) }}
+</div>
 
 {% endblock %}

@@ -1,9 +1,26 @@
 {% extends 'base.html.twig' %}
 
-{% block title %}Produit ajouté{% endblock %}
+{% block title %}{{ 'product.add.success.title'|trans }}{% endblock %}
 
 {% block body %}
-<h1>Produit ajouté avec succès !</h1>
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
 
-<a href="{{ path('app.product.add') }}">Ajouter un autre produit</a>
+            <div class="alert alert-success text-center py-4 shadow-sm">
+                <h3 class="mb-3">{{ 'product.add.success.message'|trans }}</h3>
+
+                <a href="{{ path('app.product.add') }}" class="btn btn-primary mt-2">
+                    {{ 'product.add.success.add_another'|trans }}
+                </a>
+
+                <a href="{{ path('product.list', {'_locale': app.request.locale}) }}"
+                    class="btn btn-outline-secondary mt-2">
+                    {{ 'product.add.success.back_to_list'|trans }}
+                </a>
+            </div>
+
+        </div>
+    </div>
+</div>
 {% endblock %}

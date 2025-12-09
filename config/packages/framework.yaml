@@ -10,7 +10,9 @@ framework:
             - fr
 
     # Note that the session will be started ONLY if you read or write from it.
-    session: true
+    session:
+        enabled: true
+        storage_factory_id: session.storage.factory.native
 
     #esi: true
     #fragments: true
