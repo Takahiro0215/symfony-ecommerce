@@ -11,6 +11,7 @@ use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Attribute\Route;
 use Symfony\Component\Security\Http\Util\TargetPathTrait;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
+use App\Service\PayPalService;
 
 class CheckoutController extends AbstractController
 {
@@ -90,9 +91,24 @@ class CheckoutController extends AbstractController
 
     }
 
-    #[Route('/{_locale}/checkout/success', name: 'checkout.success', requirements: ['_locale' => 'en|fr'])]
+#[Route('/{_locale}/checkout/success', name: 'checkout.success', requirements: ['_locale' => 'en|fr'])]
     public function success(): Response
     {
         return $this->render('checkout/success.html.twig');
+    }
+
+    #[Route('/{_locale}/checkout/pay', name: 'checkout.pay')]
+    public function pay(CartService $cartService, PayPalService $paypalService)
+    {
+        $total = $cartService->getTotal();
+
+        if ($total <= 0) {
+            $this->addFlash('error', "Votre panier est vide.");
+            return $this->redirectToRoute('cart.index');
+        }
+
+        $approvalLink = $paypalService->createOrder($total);
+
+        return $this->redirect($approvalLink);
     }
 }
