@@ -52,6 +52,7 @@ cart.subtotal: "Subtotal"
 cart.delete: "Delete"
 cart.total: "Total"
 cart.checkout: "Proceed to checkout"
+cart.paypal: "Pay with PayPal"
 
 product.add.success.title: "Product added"
 product.add.success.message: "Product added successfully!"
