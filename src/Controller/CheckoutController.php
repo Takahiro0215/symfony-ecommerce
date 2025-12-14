@@ -33,7 +33,7 @@ class CheckoutController extends AbstractController
         ]);
     }
 
-    #[Route('/checkout/confirm', name: 'checkout.confirm')]
+    #[Route('/{_locale}/checkout/confirm', name: 'checkout.confirm')]
     public function confirm(Request $request, CartService $cartService, EntityManagerInterface $em): Response
     {
         if (!$this->getUser()) {
@@ -64,19 +64,17 @@ class CheckoutController extends AbstractController
             $product = $item['product'];
 
             $orderItem = new OrderItem();
-            $orderItem->setOrderEntity($order);
             $orderItem->setProduct($product);
             $orderItem->setQuantity($item['qty']);
             $orderItem->setUnitPrice($product->getPrice());
 
             $subtotal = $product->getPrice() * $item['qty'];
             $orderItem->setTotalPrice($subtotal);
-
             $orderItem->setCreatedAt(new \DateTimeImmutable());
 
-            $totalAmount += $subtotal;
+            $order->addOrderItem($orderItem);
 
-            $em->persist($orderItem);
+            $totalAmount += $subtotal;
         }
 
         $order->setTotalAmount($totalAmount);
