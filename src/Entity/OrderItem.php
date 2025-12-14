@@ -18,7 +18,7 @@ class OrderItem
     #[ORM\JoinColumn(nullable: false)]
     private ?Order $orderEntity = null;
 
-    #[ORM\ManyToOne(inversedBy:'orderItems')]
+    #[ORM\ManyToOne]
     #[ORM\JoinColumn(nullable: false)]
     private ?Product $product = null;
 

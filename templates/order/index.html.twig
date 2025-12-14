@@ -1,0 +1,52 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}{{ 'order.history.title'|trans }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+
+    <h1 class="mb-4">{{ 'order.history.title'|trans }}</h1>
+
+    {% if orders is empty %}
+        <div class="alert alert-info">
+            {{ 'order.history.empty'|trans }}
+        </div>
+    {% else %}
+        <div class="mb-3">
+            <a href="{{ path('product.list', {'_locale': app.request.locale}) }}"
+            class="btn btn-outline-secondary">
+                ← {{ 'order.history.back'|trans }}
+            </a>
+        </div>
+
+        <table class="table table-bordered table-striped text-center align-middle">
+            <thead class="table-light">
+                <tr>
+                    <th>{{ 'order.history.date'|trans }}</th>
+                    <th>{{ 'order.history.status'|trans }}</th>
+                    <th>{{ 'order.history.total'|trans }}</th>
+                    <th>{{ 'order.detail'|trans }}</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for order in orders %}
+                    <tr>
+                        <td>{{ order.createdAt|date('Y-m-d H:i') }}</td>
+                        <td>{{ order.status }}</td>
+                        <td>{{ order.totalAmount|number_format(2, '.', ' ') }} $</td>
+                        <td>
+                            <a href="{{ path('order.show', {
+                                id: order.id,
+                                _locale: app.request.locale
+                            }) }}" class="btn btn-sm btn-outline-primary">
+                                {{ 'order.view'|trans }}
+                            </a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% endif %}
+
+</div>
+{% endblock %}

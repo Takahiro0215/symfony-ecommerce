@@ -27,6 +27,11 @@
                 🛒 {{ 'products.cart'|trans }}
             </a>
 
+            <a href="{{ path('order.history', {'_locale': app.request.locale}) }}"
+                class="btn btn-outline-primary me-2">
+                📦 {{ 'nav.orders'|trans }}
+            </a>
+
         {% else %}
 
             <a href="{{ path('app_login', {'_locale': app.request.locale}) }}" 

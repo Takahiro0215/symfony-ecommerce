@@ -35,7 +35,12 @@ class Order
     #[ORM\Column(nullable: true)]
     private ?\DateTime $updatedAt = null;
 
-    #[ORM\OneToMany(mappedBy: 'orderEntity', targetEntity: OrderItem::class)]
+    #[ORM\OneToMany(
+        mappedBy: 'orderEntity',
+        targetEntity: OrderItem::class,
+        cascade: ['persist'],
+        orphanRemoval: true
+    )]
     private Collection $orderItems;
 
     public function getId(): ?int
@@ -51,6 +56,21 @@ class Order
     public function setUser(?User $user): static
     {
         $this->user = $user;
+
+        return $this;
+    }
+
+    public function getOrderItems(): Collection
+    {
+        return $this->orderItems;
+    }
+
+    public function addOrderItem(OrderItem $orderItem): static
+    {
+        if (!$this->orderItems->contains($orderItem)) {
+            $this->orderItems[] = $orderItem;
+            $orderItem->setOrderEntity($this);
+        }
 
         return $this;
     }
