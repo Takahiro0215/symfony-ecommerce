@@ -92,3 +92,5 @@ order.quantity: "Quantité"
 order.subtotal: "Sous-total"
 order.total: "Total"
 order.back_orders: "Retour à mes commandes"
+
+order.print_pdf: "Imprimer en PDF"
