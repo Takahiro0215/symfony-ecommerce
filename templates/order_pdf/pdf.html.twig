@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body {
+            font-family: DejaVu Sans, sans-serif;
+            font-size: 12px;
+        }
+        h1 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        th, td {
+            border: 1px solid #333;
+            padding: 6px;
+            text-align: center;
+        }
+        th {
+            background-color: #f0f0f0;
+        }
+        .total {
+            margin-top: 20px;
+            text-align: right;
+            font-size: 14px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+<h1>
+    {{ 'order.details.heading'|trans }} #{{ order.id }}
+</h1>
+
+<p>
+    <strong>{{ 'order.date'|trans }} :</strong>
+    {{ order.createdAt|date('Y-m-d H:i') }}
+</p>
+
+<table>
+    <thead>
+        <tr>
+            <th>{{ 'order.product'|trans }}</th>
+            <th>{{ 'order.unit_price'|trans }}</th>
+            <th>{{ 'order.quantity'|trans }}</th>
+            <th>{{ 'order.subtotal'|trans }}</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for item in items %}
+            <tr>
+                <td>{{ item.product.name }}</td>
+                <td>{{ item.unitPrice|number_format(2) }} $</td>
+                <td>{{ item.quantity }}</td>
+                <td>{{ item.totalPrice|number_format(2) }} $</td>
+            </tr>
+        {% endfor %}
+    </tbody>
+</table>
+
+<div class="total">
+    {{ 'order.total'|trans }} :
+    {{ order.totalAmount|number_format(2) }} $
+</div>
+
+</body>
+</html>
