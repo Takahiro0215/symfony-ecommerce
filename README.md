@@ -142,3 +142,225 @@ Ce document présente de façon claire et structurée :
 -   Les technologies utilisées.
 
 Ce fichier permet ainsi de comprendre facilement l’ensemble du travail réalisé tout au long du projet.
+
+---
+
+# Partie 2 — Fonctionnalités avancées (Tâches 2-1 à 2-7)
+
+## Tâche 2-1 — Chargement des types de vêtements en base de données
+
+Dans cette tâche, une commande Symfony a été créée afin de charger automatiquement les différents types de vêtements dans la base de données.
+
+### Création des données produits
+
+Les informations des produits (types de vêtements) ont d’abord été définies manuellement dans le code sous forme de données structurées (nom, description, prix, stock, image, etc.).  
+Ces données représentent les vêtements disponibles dans la boutique.
+
+### Exécution de la commande
+
+La commande suivante a été utilisée pour charger les vêtements en base de données :
+
+```sh
+php bin/console app:load-products
+```
+
+## Tâches 2-2 et 2-3 — Gestion du panier et des achats (invité et client connecté)
+
+Les fonctionnalités demandées dans les Tâches 2 et 3 ont été implémentées ensemble, car elles reposent sur une même logique de gestion du panier, des produits et des achats.  
+Toutes les exigences des deux tâches ont cependant été respectées.
+
+---
+
+-   Un **invité** (utilisateur non connecté) peut :
+
+    -   Consulter la liste des vêtements
+    -   Accéder au détail d’un produit
+    -   Ajouter des produits à un panier temporaire
+    -   Lancer un achat direct d’un produit sans passer par le panier
+
+-   Un **client** connecté peut :
+    -   Consulter la liste et le détail des produits
+    -   Ajouter des produits à son panier personnel
+    -   Acheter un produit directement sans passer par le panier
+
+---
+
+### Gestion du panier
+
+Le panier permet :
+
+-   L’ajout de produits
+-   La modification des quantités (augmentation / diminution)
+-   La suppression de produits
+-   Le calcul automatique du sous-total et du total
+
+Ces fonctionnalités sont accessibles :
+
+-   Aux **invités** (panier temporaire)
+-   Aux **clients** connectés (panier lié à leur session)
+
+---
+
+### Sécurité et redirection vers la connexion
+
+Lorsqu’un utilisateur **non connecté** tente :
+
+-   De procéder au paiement
+-   D’acheter un produit (panier ou achat direct)
+
+Il est automatiquement :
+
+-   Redirigé vers la page de connexion
+-   Puis redirigé vers l’action initiale après authentification
+
+Un formulaire d’inscription est également disponible pour permettre la création d’un compte.
+
+---
+
+### Achat direct sans panier
+
+Un bouton **« Acheter maintenant »** permet :
+
+-   D’effectuer l’achat d’un produit sans l’ajouter au panier
+-   Cette fonctionnalité est disponible pour :
+    -   Les invités (avec redirection vers la connexion)
+    -   Les clients connectés
+
+## Tâche 2-4 — Intégration du paiement électronique via PayPal
+
+### Objectif
+
+Permettre à un client connecté d’effectuer un paiement électronique via **PayPal** pour :
+
+-   Un ou plusieurs produits présents dans son panier
+
+---
+
+### Installation du SDK PayPal
+
+Le SDK PayPal a été installé à l’aide de Composer avec la commande suivante :
+
+```sh
+composer require paypal/paypal-checkout-sdk
+```
+
+## Tâche 2-5 — Historique des commandes du client
+
+Cette tâche consiste à permettre à un **client connecté** de consulter l’**historique de ses commandes**.
+
+---
+
+### Objectif
+
+Permettre à un utilisateur authentifié de :
+
+-   Visualiser la liste de toutes ses commandes passées
+-   Consulter le détail d’une commande (produits, quantités, prix)
+-   Accéder uniquement à **ses propres commandes**
+
+---
+
+### Mise en place du contrôleur des commandes
+
+Un contrôleur dédié `OrderController` a été créé afin de gérer :
+
+-   L’affichage de l’historique des commandes
+-   L’affichage du détail d’une commande
+
+Les routes sont protégées afin que seuls les utilisateurs connectés puissent y accéder.
+
+---
+
+### Affichage de l’historique des commandes
+
+La page d’historique affiche :
+
+-   La date de la commande
+-   Le statut de la commande
+-   Le montant total
+-   Un bouton permettant d’accéder au détail de la commande
+
+---
+
+### Détail d’une commande
+
+Lorsqu’un client clique sur une commande, il accède à une page de détail affichant :
+
+-   Les produits achetés
+-   Le prix unitaire
+-   La quantité
+-   Le sous-total par produit
+-   Le total de la commande
+
+---
+
+### Sécurité et restrictions d’accès
+
+Plusieurs règles de sécurité ont été mises en place :
+
+-   Un utilisateur doit être connecté pour accéder à l’historique
+-   Un client ne peut consulter **que ses propres commandes**
+
+## Tâche 2-6 — Impression d’une commande en fichier PDF
+
+Cette tâche consiste à permettre à un **client connecté** d’**imprimer une commande sous forme de fichier PDF**.  
+Cette fonctionnalité est utile pour conserver une facture ou un reçu après un achat.
+
+---
+
+### Objectif
+
+Permettre à un utilisateur authentifié de :
+
+-   Générer un fichier PDF à partir d’une commande
+-   Télécharger ou afficher le PDF dans le navigateur
+
+---
+
+### Installation de la librairie dompdf
+
+La génération de PDF a été réalisée à l’aide de la librairie **dompdf**
+La librairie a été installée via Composer avec la commande suivante :
+
+```sh
+composer require dompdf/dompdf
+```
+
+## Tâche 2-7 — Rédaction du fichier README.md
+
+La dernière tâche du projet consiste à rédiger un fichier **README.md** détaillant l’ensemble des démarches effectuées pour la réalisation du projet final.
+
+---
+
+### Objectif
+
+L’objectif de cette tâche est de :
+
+-   Documenter toutes les étapes du développement du projet
+-   Expliquer clairement chaque fonctionnalité implémentée
+-   Présenter les technologies utilisées
+-   Fournir les commandes nécessaires à l’installation et à l’exécution du projet
+-   Faciliter la compréhension du projet pour toute personne externe (enseignant, correcteur, développeur)
+
+---
+
+### Contenu du README
+
+Le fichier README.md contient :
+
+-   Une présentation générale du projet e-commerce
+-   La liste des technologies utilisées
+-   Un guide d’installation complet
+-   Un guide d’utilisation (lancement du serveur)
+-   Une description détaillée de chaque tâche du projet, notamment :
+    -   Chargement initial des produits en base de données
+    -   Gestion du panier pour les invités et les utilisateurs connectés
+    -   Authentification et inscription des utilisateurs
+    -   Paiement électronique via PayPal
+    -   Historique des commandes
+    -   Impression des commandes en PDF
+    -   Internationalisation (français / anglais)
+    -   Sécurité et contrôle d’accès
+    -   Utilisation de Bootstrap pour le design
+
+Chaque tâche est expliquée de manière structurée, en suivant l’ordre demandé dans l’énoncé du projet.
