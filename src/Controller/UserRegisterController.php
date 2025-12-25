@@ -17,49 +17,39 @@ final class UserRegisterController extends AbstractController
         private readonly UserRepository $userRepository
     ) {}
 
-    #[Route('/{_locale}/user/register', name: 'app.user.register', requirements: ['_locale' => 'en|fr'], methods: ['GET'])]
-    public function registerForm(): Response
-    {
-        $form = $this->createForm(UserFormType::class);
+    #[Route('/{_locale}/user/register', name: 'app.user.register', requirements: ['_locale' => 'en|fr'], methods: ['GET','POST'])]
+public function register(
+    Request $request,
+    UserPasswordHasherInterface $passwordHasher
+): Response
+{
+    $user = new User();
 
-        return $this->render('user_register/register.html.twig', [
-            'form' => $form,
+    $form = $this->createForm(UserFormType::class, $user);
+    $form->handleRequest($request);
+
+    if ($form->isSubmitted() && $form->isValid()) {
+
+        $hashedPassword = $passwordHasher->hashPassword(
+            $user,
+            $user->getPassword()
+        );
+        $user->setPassword($hashedPassword);
+
+        $user->setRole('ROLE_USER');
+        $user->setIsActive(true);
+        $user->setCreatedAt(new \DateTimeImmutable());
+
+        $this->userRepository->save($user, true);
+
+        return $this->redirectToRoute('app_login', [
+            '_locale' => $request->getLocale()
         ]);
     }
 
-    #[Route('/{_locale}/user/register/store', name: 'app.user.register.store', requirements: ['_locale' => 'en|fr'], methods: ['POST'])]
-    public function register(
-        Request $request,
-        UserPasswordHasherInterface $passwordHasher
-    ): Response
-    {
-        $form = $this->createForm(UserFormType::class);
-        $form->handleRequest($request);
-
-        if ($form->isSubmitted() && $form->isValid()) {
-
-            $user = new User();
-            $user->setName($form->get('name')->getData());
-            $user->setEmail($form->get('email')->getData());
-
-            $hashedPassword = $passwordHasher->hashPassword(
-                $user,
-                $form->get('password')->getData()
-            );
-            $user->setPassword($hashedPassword);
-
-            $user->setRole("ROLE_USER");
-            $user->setIsActive(true);
-            $user->setCreatedAt(new \DateTimeImmutable());
-
-            $this->userRepository->save($user, true);
-
-            return $this->redirectToRoute('app_login', [
-                '_locale' => $request->getLocale()
-            ]);
-        }
-        return $this->redirectToRoute('app.user.register');
-    }
-
+    return $this->render('user_register/register.html.twig', [
+        'form' => $form->createView(),
+    ]);
+}
 
 }

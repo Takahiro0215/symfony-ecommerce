@@ -13,6 +13,8 @@
 
                     <h3 class="text-center mb-4">{{ 'register.title'|trans }}</h3>
 
+                    {{ form_start(form) }}
+
                         <div class="mb-3">
                             {{ form_label(form.name, 'register.name'|trans) }}
                             {{ form_widget(form.name, {'attr': {'class': 'form-control'}}) }}
